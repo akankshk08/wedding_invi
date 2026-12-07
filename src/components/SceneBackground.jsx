@@ -7,7 +7,7 @@ import { useState } from "react";
  * so guests never see a broken-image icon.
  */
 export default function SceneBackground({ art, kenBurns = "in", className = "" }) {
-  const sources = [art, art.fallback].filter(Boolean);
+  const sources = [art, art.fallback].filter((a) => a && a.landscape);
   const [attempt, setAttempt] = useState(0);
   const current = sources[attempt];
   const style = current && {

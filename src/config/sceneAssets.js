@@ -8,49 +8,36 @@
 const BG = `${import.meta.env.BASE_URL}assets/backgrounds/`;
 const SP = `${import.meta.env.BASE_URL}assets/sprites/`;
 
-// Stand-ins used only while a scene's own artwork file is missing.
-const LAKE_PALACE = {
-  portrait: BG + "save-the-date-alt-landscape.webp",
-  landscape: BG + "save-the-date-alt-landscape.webp",
-  focusPortrait: "82% 50%",
-  focusLandscape: "50% 50%",
-};
+const LAKE_PALACE = BG + "save-the-date-alt-landscape.webp";
 
 export const sceneAssets = {
   welcome: {
-    portrait: BG + "palace-sky-portrait.webp",
-    landscape: BG + "palace-courtyard-landscape.webp",
-    focusPortrait: "50% 100%",
-    focusLandscape: "50% 60%",
-    fallback: LAKE_PALACE,
+    portrait: LAKE_PALACE,
+    landscape: LAKE_PALACE,
+    focusPortrait: "82% 50%",
+    focusLandscape: "50% 50%",
   },
   courtyard: {
-    portrait: BG + "palace-entrance-portrait.webp",
-    landscape: BG + "palace-courtyard-landscape.webp",
-    focusPortrait: "50% 55%",
-    focusLandscape: "55% 55%",
-    fallback: LAKE_PALACE,
-  },
-  invitation: {
-    portrait: BG + "ivory-arch-portrait.webp",
-    landscape: BG + "ivory-arch-landscape.webp",
-    focusPortrait: "50% 50%",
+    portrait: LAKE_PALACE,
+    landscape: LAKE_PALACE,
+    focusPortrait: "82% 50%",
     focusLandscape: "50% 50%",
+  },
+  // No artwork file: a painted ivory parchment background is drawn in CSS.
+  invitation: {
     tone: "ivory",
   },
   heritage: {
-    portrait: BG + "heritage-lake-portrait.webp",
-    landscape: BG + "heritage-lake-landscape.webp",
-    focusPortrait: "30% 50%",
-    focusLandscape: "30% 50%",
-    fallback: { ...LAKE_PALACE, focusPortrait: "86% 50%" },
+    portrait: LAKE_PALACE,
+    landscape: LAKE_PALACE,
+    focusPortrait: "86% 50%",
+    focusLandscape: "50% 50%",
   },
   venue: {
-    portrait: BG + "mandap-portrait.webp",
-    landscape: BG + "mandap-landscape.webp",
-    focusPortrait: "50% 50%",
-    focusLandscape: "50% 50%",
-    fallback: { portrait: BG + "couple-landscape.webp", landscape: BG + "couple-landscape.webp", focusPortrait: "76% 50%", focusLandscape: "60% 50%" },
+    portrait: BG + "couple-landscape.webp",
+    landscape: BG + "couple-landscape.webp",
+    focusPortrait: "76% 50%",
+    focusLandscape: "60% 50%",
   },
   couple: {
     portrait: BG + "couple-portrait.webp",
@@ -59,11 +46,10 @@ export const sceneAssets = {
     focusLandscape: "30% 50%",
   },
   saveTheDate: {
-    portrait: BG + "palace-sky-portrait.webp",
+    portrait: BG + "save-the-date-landscape.webp",
     landscape: BG + "save-the-date-landscape.webp",
-    focusPortrait: "50% 100%",
+    focusPortrait: "18% 50%",
     focusLandscape: "50% 50%",
-    fallback: { portrait: BG + "save-the-date-landscape.webp", landscape: BG + "save-the-date-landscape.webp", focusPortrait: "18% 50%", focusLandscape: "50% 50%" },
   },
   closing: {
     portrait: BG + "closing-emerald-portrait.webp",
@@ -90,6 +76,8 @@ export const sprites = {
 
 /** Every image a given orientation needs, in scene order (used by the preloader). */
 export function imageListFor(orientation) {
-  const bgs = Object.values(sceneAssets).map((s) => s[orientation]);
+  const bgs = Object.values(sceneAssets)
+    .map((s) => s[orientation])
+    .filter(Boolean);
   return [...new Set([...bgs, ...Object.values(sprites)])];
 }

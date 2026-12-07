@@ -9,20 +9,22 @@ fast and safe to host.
 
 ## The 8 scenes
 
-| # | Scene | Artwork (portrait / landscape) |
-|---|-------|--------------------------------|
-| 1 | Welcome + "Open Invitation" | `palace-sky-portrait` / `palace-courtyard-landscape` |
-| 2 | Palace gates open | `palace-entrance-portrait` / `palace-courtyard-landscape` + door, pillar and toran sprites |
-| 3 | Invitation card unfolds | `ivory-arch-portrait` / `ivory-arch-landscape` |
-| 4 | Traditions & all four events | `heritage-lake-portrait` / `heritage-lake-landscape` |
-| 5 | Curtains part — ceremony details, Map, Calendar | `mandap-portrait` / `mandap-landscape` |
+| # | Scene | Artwork |
+|---|-------|---------|
+| 1 | Welcome + "Open Invitation" | lake palace at sunset (`save-the-date-alt-landscape`) |
+| 2 | Palace gates open | lake palace + door, pillar and toran cut-outs |
+| 3 | Invitation card unfolds | painted ivory background (CSS) + lotus cut-outs |
+| 4 | Traditions & all four events | lake palace at sunset |
+| 5 | Curtains part — ceremony details, Map, Calendar | couple at the mandap (`couple-landscape`) |
 | 6 | The couple | `couple-portrait` / `couple-landscape` |
-| 7 | Save the Date + live countdown + WhatsApp share | `palace-sky-portrait` / `save-the-date-landscape` |
+| 7 | Save the Date + live countdown + WhatsApp share | `save-the-date-landscape` |
 | 8 | With love and blessings + Replay / RSVP | `closing-emerald-portrait` / `closing-emerald-landscape` |
 
-Phones held upright always get the **portrait** art; laptops and tablets get the **landscape** art.
-Which file each scene uses lives in `src/config/sceneAssets.js`. If a file is missing, the scene
-shows a stand-in image instead of a broken picture.
+Where a scene has both, phones held upright get the **portrait** art and laptops/tablets the
+**landscape** art; landscape-only art is positioned with a focus point so the important part
+stays visible on phones. To use different artwork, drop a file into `public/assets/backgrounds/`
+and change its name in `src/config/sceneAssets.js`. If a file is ever missing, the scene shows a
+painted background instead of a broken picture.
 
 ## 1. Change names, dates and venues
 
