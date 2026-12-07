@@ -4,8 +4,9 @@
  * `focus` is the CSS object-position used when the screen shape differs from the art.
  * `fallback` (optional) is shown only if the main art file is missing.
  */
-const BG = "/assets/backgrounds/";
-const SP = "/assets/sprites/";
+// BASE_URL is "./" so the site also works when hosted inside a sub-folder.
+const BG = `${import.meta.env.BASE_URL}assets/backgrounds/`;
+const SP = `${import.meta.env.BASE_URL}assets/sprites/`;
 
 // Stand-ins used only while a scene's own artwork file is missing.
 const LAKE_PALACE = {

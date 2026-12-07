@@ -33,6 +33,8 @@ function weddingMeta() {
 }
 
 export default defineConfig({
+  // Relative paths: works at a domain root (Vercel) and inside a sub-folder (previews).
+  base: "./",
   plugins: [react(), weddingMeta()],
   build: { sourcemap: false, assetsInlineLimit: 0, assetsDir: "static" },
   // Same headers as production (vercel.json) so problems show up locally too.
