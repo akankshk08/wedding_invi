@@ -1,0 +1,82 @@
+/* ---------- Ken Burns (slow cinematic camera moves on backgrounds) ---------- */
+.kb-in {
+  animation: kb-in 18s ease-out forwards;
+}
+.kb-in-slow {
+  animation: kb-in 28s ease-out forwards;
+}
+.kb-out {
+  animation: kb-out 20s ease-out forwards;
+}
+.kb-pan {
+  animation: kb-pan 26s ease-in-out forwards;
+}
+
+@keyframes kb-in {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.14); }
+}
+@keyframes kb-out {
+  from { transform: scale(1.16); }
+  to { transform: scale(1.03); }
+}
+@keyframes kb-pan {
+  from { transform: scale(1.12) translateX(2%); }
+  to { transform: scale(1.12) translateX(-2%); }
+}
+
+@keyframes fall {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  25% { transform: translate3d(calc(var(--drift) * 0.5), 28vh, 0) rotate(calc(var(--spin) * 0.25)) rotateX(40deg); }
+  50% { transform: translate3d(calc(var(--drift) * -0.2), 56vh, 0) rotate(calc(var(--spin) * 0.5)); }
+  75% { transform: translate3d(var(--drift), 84vh, 0) rotate(calc(var(--spin) * 0.75)) rotateX(-40deg); }
+  100% { transform: translate3d(calc(var(--drift) * 0.4), 112vh, 0) rotate(var(--spin)); }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-120%); }
+  45%, 100% { transform: translateX(120%); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes swing {
+  from { transform: rotate(-3.5deg); }
+  to { transform: rotate(3.5deg); }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 0.85; }
+  40% { opacity: 1; }
+  60% { opacity: 0.7; }
+  80% { opacity: 0.95; }
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.4); }
+  50% { opacity: 0.9; transform: scale(1); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Respect guests who ask their device for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .kb-in, .kb-in-slow, .kb-out, .kb-pan,
+  .inv-card__float, .lantern, .lantern__glow, .sun-flare,
+  .closing__diya, .loader__mandala, .open-btn::before {
+    animation: none !important;
+  }
+  .petals, .sparkles {
+    display: none;
+  }
+}

@@ -1,0 +1,147 @@
+/* ---------- Phones held upright (portrait art is used here) ---------- */
+@media (orientation: portrait) {
+  .scene-bg__img {
+    object-position: var(--focus-portrait, 50% 50%);
+  }
+
+  .events {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .event {
+    padding: 0.7rem 0.5rem 0.75rem;
+  }
+
+  .event__note {
+    font-size: 0.85rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .event__meta,
+  .event__venue {
+    font-size: 0.68rem;
+  }
+
+  .heritage__intro {
+    font-size: 0.98rem;
+  }
+
+  .heritage__band {
+    margin: 0.7rem auto 0.8rem;
+  }
+
+  /* Couple: the portrait art has sky at the top, so the words go there */
+  .scrim--couple {
+    background: linear-gradient(180deg, rgba(40, 8, 14, 0.55) 0%, rgba(40, 8, 14, 0.15) 38%, transparent 55%);
+  }
+
+  .content--couple {
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+    padding-right: 1.25rem;
+    padding-top: calc(var(--safe-top) + 3.4rem);
+  }
+
+  .names--couple {
+    align-items: center;
+    font-size: clamp(2.6rem, 12vw, 4rem);
+  }
+
+  .names--couple > span[aria-label] {
+    display: block;
+  }
+
+  .couple__message {
+    margin-top: 0.4rem;
+  }
+
+  .sun-flare {
+    width: 120vw;
+    height: 120vw;
+  }
+
+  .curtain {
+    width: 54%;
+  }
+
+  .valance {
+    height: 8vh;
+  }
+
+  .deco--lotus-l,
+  .deco--lotus-r {
+    display: none;
+  }
+
+  .gate {
+    padding-bottom: calc(var(--controls-h) + 4vh);
+  }
+}
+
+/* Small phones (e.g. 375 × 667) — tighten vertical rhythm */
+@media (orientation: portrait) and (max-height: 720px) {
+  .content {
+    padding-top: calc(var(--safe-top) + 2.6rem);
+  }
+  .heritage__intro,
+  .event__note {
+    display: none;
+  }
+  .countdown__cell {
+    padding: 0.5rem 0.2rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .controls__bar {
+    padding: 0.2rem 0.3rem;
+  }
+  .ctrl {
+    width: 40px;
+  }
+  .dot {
+    width: 16px;
+  }
+}
+
+/* Very narrow screens: hide dots (prev/next still work) so controls never overflow */
+@media (max-width: 340px) {
+  .dots {
+    display: none;
+  }
+}
+
+/* Landscape phones (short height) */
+@media (orientation: landscape) and (max-height: 500px) {
+  :root {
+    --controls-h: 64px;
+  }
+  .content {
+    padding-top: 1.2rem;
+  }
+  .names--hero {
+    font-size: clamp(2.2rem, 9vh, 3.6rem);
+    flex-direction: row;
+    gap: 0.4em;
+    align-items: baseline;
+  }
+  .open-btn {
+    margin-top: 0.8rem;
+  }
+  .heritage__intro,
+  .event__note {
+    display: none;
+  }
+  .events {
+    gap: 0.5rem;
+  }
+}
+
+/* Large desktops: a little more breathing room */
+@media (min-width: 1280px) and (orientation: landscape) {
+  .content--heritage {
+    padding-bottom: calc(var(--controls-h) + 2.4rem);
+  }
+}
