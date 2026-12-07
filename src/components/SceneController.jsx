@@ -1,7 +1,6 @@
 import { useEffect, useRef } from "react";
 import { AnimatePresence } from "framer-motion";
 import Welcome from "../scenes/Welcome.jsx";
-import Courtyard from "../scenes/Courtyard.jsx";
 import Invitation from "../scenes/Invitation.jsx";
 import Heritage from "../scenes/Heritage.jsx";
 import Venue from "../scenes/Venue.jsx";
@@ -15,7 +14,6 @@ import { useMusic } from "./MusicControl.jsx";
 /* Scene order and how long each one stays before moving on (ms). null = waits for the guest. */
 export const SCENES = [
   { id: "welcome", title: "Welcome", duration: null },
-  { id: "courtyard", title: "Palace entrance", duration: 8500 },
   { id: "invitation", title: "Invitation", duration: 12000 },
   { id: "heritage", title: "Celebrations", duration: 15000 },
   { id: "venue", title: "Wedding ceremony", duration: 15000 },
@@ -71,7 +69,6 @@ export default function SceneController() {
       <main className="stage" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
         <AnimatePresence initial={false}>
           {scene === "welcome" && <Welcome key={`welcome-${round}`} onOpen={next} />}
-          {scene === "courtyard" && <Courtyard key={`courtyard-${round}`} />}
           {scene === "invitation" && <Invitation key="invitation" />}
           {scene === "heritage" && <Heritage key="heritage" />}
           {scene === "venue" && <Venue key="venue" />}

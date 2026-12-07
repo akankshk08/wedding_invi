@@ -11,9 +11,9 @@ import { imageListFor, sceneAssets, sprites } from "./config/sceneAssets.js";
 
 export default function App() {
   const orientation = useOrientation();
-  // Wait for the first two scenes; everything else loads in the background.
+  // Wait for the first scenes; everything else loads in the background.
   const { priority, rest } = useMemo(() => {
-    const first = [sceneAssets.welcome[orientation], sceneAssets.courtyard[orientation], sprites.toran, sprites.doorLeft, sprites.doorRight, sprites.pillarSandstone];
+    const first = [sceneAssets.welcome[orientation], sprites.toran, sceneAssets.invitation[orientation], sprites.lotus].filter(Boolean);
     const all = imageListFor(orientation);
     return { priority: first, rest: all.filter((s) => !first.includes(s)) };
     // Orientation at first load decides what is preloaded; later rotations load lazily.

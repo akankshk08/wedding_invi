@@ -15,9 +15,9 @@ const VIEWPORTS = [
   { name: "mobile-375x812", width: 375, height: 812, mobile: true },
   { name: "desktop-1440x900", width: 1440, height: 900, mobile: false },
 ];
-const SCENES = ["welcome", "courtyard", "invitation", "heritage", "venue", "couple", "save-the-date", "closing"];
+const SCENES = ["welcome", "invitation", "heritage", "venue", "couple", "save-the-date", "closing"];
 // Time to let each scene's entrance animation finish before capturing (ms).
-const SETTLE = [3600, 2900, 5600, 4200, 4200, 3800, 3400, 3400];
+const SETTLE = [3600, 5600, 4200, 4200, 3800, 3400, 3400];
 
 const problems = [];
 const browser = await chromium.launch();

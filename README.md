@@ -1,24 +1,23 @@
 # Punjabi Royal Wedding — Animated Digital Invitation
 
-A cinematic, mobile-first wedding invitation website: palace gates that swing open, an
+A cinematic, mobile-first wedding invitation website: a garlanded palace welcome, an
 unfolding ivory-and-gold card, falling petals, velvet curtains, a live countdown, and
 one-tap Maps / Calendar / WhatsApp buttons.
 
 It is a **static website** — no database, no login, no secret keys — so it is cheap,
 fast and safe to host.
 
-## The 8 scenes
+## The 7 scenes
 
 | # | Scene | Artwork |
 |---|-------|---------|
 | 1 | Welcome + "Open Invitation" | lake palace at sunset (`save-the-date-alt-landscape`) |
-| 2 | Palace gates open | lake palace + door, pillar and toran cut-outs |
-| 3 | Invitation card unfolds | painted ivory background (CSS) + lotus cut-outs |
-| 4 | Traditions & all four events | lake palace at sunset |
-| 5 | Curtains part — ceremony details, Map, Calendar | couple at the mandap (`couple-landscape`) |
-| 6 | The couple | `couple-portrait` / `couple-landscape` |
-| 7 | Save the Date + live countdown + WhatsApp share | `save-the-date-landscape` |
-| 8 | With love and blessings + Replay / RSVP | `closing-emerald-portrait` / `closing-emerald-landscape` |
+| 2 | Invitation card unfolds | painted ivory background (CSS) + lotus cut-outs |
+| 3 | Traditions & all four events | lake palace at sunset |
+| 4 | Curtains part — ceremony details, Map, Calendar | couple at the mandap (`couple-landscape`) |
+| 5 | The couple | `couple-portrait` / `couple-landscape` |
+| 6 | Save the Date + live countdown + WhatsApp share | `save-the-date-landscape` |
+| 7 | With love and blessings + Replay / RSVP | `closing-emerald-portrait` / `closing-emerald-landscape` |
 
 Where a scene has both, phones held upright get the **portrait** art and laptops/tablets the
 **landscape** art; landscape-only art is positioned with a focus point so the important part
@@ -122,7 +121,7 @@ npm run screenshots
 
 ```
 public/assets/backgrounds/   full-screen scene art (portrait + landscape)
-public/assets/sprites/       transparent cut-outs: doors, pillars, toran, lantern, diya, lotus…
+public/assets/sprites/       transparent cut-outs: toran, pillars, lantern, diya, lotus…
 public/assets/audio/         your music (optional)
 public/assets/branding/      social preview image
 src/config/weddingConfig.js  ← all wedding details

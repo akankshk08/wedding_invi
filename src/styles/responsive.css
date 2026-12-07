@@ -75,9 +75,6 @@
     display: none;
   }
 
-  .gate {
-    padding-bottom: calc(var(--controls-h) + 4vh);
-  }
 }
 
 /* Small phones (e.g. 375 × 667) — tighten vertical rhythm */

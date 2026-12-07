@@ -17,12 +17,6 @@ export const sceneAssets = {
     focusPortrait: "82% 50%",
     focusLandscape: "50% 50%",
   },
-  courtyard: {
-    portrait: LAKE_PALACE,
-    landscape: LAKE_PALACE,
-    focusPortrait: "82% 50%",
-    focusLandscape: "50% 50%",
-  },
   // No artwork file: a painted ivory parchment background is drawn in CSS.
   invitation: {
     tone: "ivory",
@@ -60,9 +54,6 @@ export const sceneAssets = {
 };
 
 export const sprites = {
-  doorLeft: SP + "door-left.webp",
-  doorRight: SP + "door-right.webp",
-  pillarSandstone: SP + "pillar-sandstone.webp",
   pillarWalnut: SP + "pillar-walnut.webp",
   toran: SP + "toran.webp",
   lantern: SP + "lantern.webp",
